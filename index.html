@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apex Hunters — Store</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="mark" href="#catalog">Apex Hunters</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#catalog" aria-current="page">Store</a>
+        <a href="#catalog" data-jump="hunters">Hunters</a>
+        <a href="#catalog" data-jump="weapons">Arsenal</a>
+        <a href="#catalog" data-jump="pass">Battle Pass</a>
+        <a href="#ledger">News</a>
+      </nav>
+      <p class="wallet">
+        <span class="wallet-label">Apex Credits</span>
+        <strong id="balance" aria-live="polite">12,480</strong>
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Featured">
+      <button class="feature" type="button" data-buy="razor-mantle">
+        <span class="feature-art" aria-hidden="true">
+          <svg viewBox="0 0 240 320" role="img">
+            <rect width="240" height="320" fill="#1a2228"/>
+            <g fill="#14181c" stroke="#3a424a" stroke-width="2">
+              <path d="M92 78 h56 l10 22 h-76 z"/>
+              <path d="M78 108 h84 l18 92 -28 18 -14 -28 -14 28 -28 -18 z"/>
+              <path d="M48 150 h28 l8 70 -22 8 z"/>
+              <path d="M164 150 h28 l-14 78 -22 -8 z"/>
+              <path d="M96 214 h22 l8 78 h-18 z"/>
+              <path d="M122 214 h22 l-12 78 h-18 z"/>
+            </g>
+            <rect x="108" y="88" width="24" height="4" fill="#e0a045"/>
+          </svg>
+        </span>
+        <span class="feature-copy">
+          <span class="eyebrow">Season 4 featured</span>
+          <span class="feature-title">Razor Mantle</span>
+          <span class="feature-sub">Legendary hunter skin · limited until Dec 12</span>
+          <span class="feature-row">
+            <span class="price">2,400 Credits</span>
+            <span class="acquire" data-owned-label>Acquire</span>
+          </span>
+        </span>
+        <span class="limited">Limited</span>
+      </button>
+      <div class="side">
+        <button class="promo" type="button" data-buy="apex-pass" id="pass">
+          <span class="eyebrow">Season</span>
+          <span class="promo-title">Apex Pass</span>
+          <span class="meter" aria-hidden="true"><span style="width: 48%"></span></span>
+          <span class="promo-meta">Tier 48 / 100 · 1,000 Credits</span>
+        </button>
+        <article class="promo promo-quiet">
+          <span class="eyebrow">Today</span>
+          <span class="promo-title">Daily Hunt</span>
+          <span class="promo-meta">3 contracts remaining</span>
+          <span class="quiet-note">Contracts pay out credits. They are not for sale.</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="chips" role="tablist" aria-label="Store categories">
+        <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="weapons">Weapons</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="armor">Armor</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="hunters">Hunters</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="emotes">Emotes</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="bundles">Bundles</button>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="ledger" class="ledger" aria-labelledby="ledger-title">
+      <h2 id="ledger-title">Recent acquisitions</h2>
+      <ol id="receipts"></ol>
+    </section>
+  </main>
+
+  <dialog id="buy-dialog" aria-labelledby="buy-name">
+    <form method="dialog" id="buy-form">
+      <p class="eyebrow" id="buy-rarity"></p>
+      <h2 id="buy-name"></h2>
+      <p id="buy-blurb"></p>
+      <p class="dialog-price" id="buy-price"></p>
+      <p class="dialog-note" id="buy-note"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-ghost" id="buy-close">Close</button>
+        <button type="submit" class="btn-amber" id="buy-confirm">Confirm purchase</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
